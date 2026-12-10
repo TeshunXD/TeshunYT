@@ -1,0 +1,28 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="Deep Vesper"
+config/description="An original open-world underwater survival game."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+Data="*res://scripts/data.gd"
+World="*res://scripts/world.gd"
+Game="*res://scripts/game.gd"
+Sfx="*res://scripts/audio.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/aspect="expand"
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=0
+textures/vram_compression/import_etc2_astc=true
