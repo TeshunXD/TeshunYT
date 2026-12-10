@@ -26,17 +26,15 @@ Drop from the sky barge, loot, fight, build and outlast the storm. All art, audi
 
 See PROJECT_ROADMAP.md for architecture and DEVLOG.md for status and known limitations.
 
-## Deploy to Cloudflare Pages
-The game is a static site (HTML, JS, CSS) with no server, so it runs on Cloudflare Pages as is.
+## Deploy to Cloudflare
+The game is a static site (HTML, JS, CSS) with no server.
 
-**Dashboard (Git integration):** Workers & Pages → Create → Pages → Connect to Git → pick this repository, then:
-- Production branch: the branch you want to publish
-- Framework preset: Vite
+**Workers (the screen with a "Deploy command" box):** Workers & Pages → Create → Import a repository → TeshunYT, then:
 - Build command: `npm run build`
-- Build output directory: `dist`
-- Root directory: `battle-island`
+- Deploy command: `npx wrangler deploy`
+- Path / root directory (under Advanced settings): `battle-island`
 
-**Command line:** `npm run build && npx wrangler pages deploy dist` (from this folder; uses `wrangler.toml`).
+`wrangler.toml` tells Wrangler to upload the built `dist` folder as static assets.
 
 Served from its own https domain, the page allows pointer lock and the Gamepad API, so mouse capture
 and controllers work there (unlike inside the claude.ai viewer).
