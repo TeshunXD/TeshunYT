@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deep Vesper</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="vignette"></div>
+  <div id="hurt"></div>
+  <div id="fade"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="compass"><div id="compass-strip"></div><div id="compass-marks"></div><div class="compass-tick"></div></div>
+    <div id="banner"></div>
+    <div id="cross"></div>
+    <div id="prompt"></div>
+    <div id="progress"><div></div></div>
+    <div id="stats">
+      <div class="stat" id="st-hp"><span>Health</span><i></i><b></b></div>
+      <div class="stat" id="st-o2"><span>O₂</span><i></i><b></b></div>
+      <div class="stat" id="st-food"><span>Food</span><i></i><b></b></div>
+      <div class="stat" id="st-water"><span>Water</span><i></i><b></b></div>
+    </div>
+    <div id="readout"><div id="depth">0 m</div><div id="temp">22 °C</div><div id="clock"></div></div>
+    <div id="vhud" class="hidden"></div>
+    <div id="bhud" class="hidden"></div>
+    <div id="quick"></div>
+    <div id="toasts"></div>
+    <div id="fps" class="hidden"></div>
+    <div id="hint">Tab — PDA · E — interact · F — light · 1-5 — tools · B — build menu · Esc — pause</div>
+  </div>
+
+  <!-- overlays -->
+  <div id="menu" class="screen">
+    <div class="title"><h1>DEEP VESPER</h1><p>an ocean survival story</p></div>
+    <div class="menu-col">
+      <button data-act="continue" id="btn-continue">Continue</button>
+      <button data-act="new">New Game</button>
+      <button data-act="load">Load Game</button>
+      <button data-act="settings">Settings</button>
+      <button data-act="credits">Credits</button>
+    </div>
+    <div class="foot">Mouse + keyboard or controller · Saves stay in this browser</div>
+  </div>
+  <div id="slots" class="screen hidden"><div class="panel"><h2 id="slots-title">Choose a slot</h2><div id="slot-list"></div><button data-act="back">Back</button></div></div>
+  <div id="settings" class="screen hidden"><div class="panel"><h2>Settings</h2><div id="set-list"></div><button data-act="back">Back</button></div></div>
+  <div id="credits" class="screen hidden"><div class="panel"><h2>Credits</h2><p>Deep Vesper — an original game. World, creatures, story, models and audio are all procedurally generated in code. Built with Three.js.</p><button data-act="back">Back</button></div></div>
+  <div id="loading" class="screen hidden"><div class="panel"><h2>Charting the seafloor…</h2><div class="bar"><div id="load-bar"></div></div></div></div>
+  <div id="pause" class="screen hidden"><div class="panel"><h2>Paused</h2>
+    <button data-act="resume">Resume</button><button data-act="save">Save Game</button><button data-act="load">Load Game</button><button data-act="settings">Settings</button><button data-act="quit">Quit to Menu</button></div></div>
+  <div id="death" class="screen hidden"><div class="panel"><h2>You blacked out</h2><p id="death-why"></p><p id="death-lost"></p><button data-act="respawn">Wake up</button></div></div>
+  <div id="ending" class="screen hidden"><div class="panel wide"><h2>Signal Sent</h2><p id="ending-text"></p><button data-act="resume">Keep exploring</button><button data-act="quit">Main Menu</button></div></div>
+
+  <div id="pda" class="screen hidden"><div class="panel wide pda">
+    <div class="tabs"><button data-tab="inv">Inventory</button><button data-tab="db">Databank</button><button data-tab="logs">Logs</button><button data-tab="bp">Blueprints</button><button data-tab="status">Status &amp; Map</button><button data-act="close" class="x">✕</button></div>
+    <div id="pda-body"></div>
+  </div></div>
+  <div id="craft" class="screen hidden"><div class="panel wide"><div class="tabs" id="craft-tabs"></div><div id="craft-body"></div><button data-act="close" class="x abs">✕</button></div></div>
+  <div id="container" class="screen hidden"><div class="panel wide"><div id="cont-body"></div><button data-act="close" class="x abs">✕</button></div></div>
+  <div id="vehui" class="screen hidden"><div class="panel"><div id="veh-body"></div><button data-act="close" class="x abs">✕</button></div></div>
+  <div id="buildmenu" class="screen hidden"><div class="panel wide"><h2>Habitat Builder</h2><div id="build-body"></div><button data-act="close" class="x abs">✕</button></div></div>
+  <div id="drag"></div>
+  <div id="tip"></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
