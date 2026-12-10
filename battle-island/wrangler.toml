@@ -1,0 +1,3 @@
+# Cloudflare Pages: static site built by Vite.
+name = "battle-island"
+pages_build_output_dir = "dist"

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operation Battle Island</title>
+<meta name="claude:search" content="An original browser 3D battle royale against AI bots on a procedurally built island with towns, forests, a mountain, lake and river. Drop from a sky barge, loot chests, fight with five weapon types, build and edit walls, floors, ramps and roofs, and outlast a shrinking storm. Third-person shooter with full gamepad support, menus, locker and career stats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="nums"></div>
+
+<!-- MAIN MENU -->
+<section id="menu" class="screen">
+  <header class="brand"><div class="logo">BATTLE<span>ISLAND</span></div><div class="tag">Operation Battle Island · solo vs AI bots</div></header>
+  <nav class="mainnav" id="mainnav">
+    <button class="big" data-go="play" id="btnPlay">Play<small>Solo · 1 player + 24 bots</small></button>
+    <button data-go="locker">Locker</button>
+    <button data-go="career">Career</button>
+    <button data-go="settings">Settings</button>
+    <button data-go="controller">Controller</button>
+  </nav>
+  <div class="showcase"><div class="outfit-name" id="outfitName"></div><div class="padstat" id="padStat">No controller detected · press any button on a controller to connect</div></div>
+  <footer class="hints"><span><b data-act="confirm">Enter</b> Select</span><span><b data-act="back">Esc</b> Back</span></footer>
+</section>
+
+<section id="locker" class="screen panel-screen" hidden>
+  <div class="panel"><h2>Locker</h2><p class="muted">Pick an outfit. Every outfit is original to Battle Island.</p>
+    <div class="outfits" id="outfits"></div>
+    <div class="row-end"><button data-back>Back</button></div></div>
+</section>
+
+<section id="career" class="screen panel-screen" hidden>
+  <div class="panel"><h2>Career</h2><div class="stats" id="careerStats"></div><div class="row-end"><button data-back>Back</button></div></div>
+</section>
+
+<section id="settings" class="screen panel-screen" hidden>
+  <div class="panel"><h2>Settings</h2>
+    <div class="grid2">
+      <label>Master volume<input type="range" min="0" max="1" step="0.05" data-set="master"></label>
+      <label>Music volume<input type="range" min="0" max="1" step="0.05" data-set="music"></label>
+      <label>Effects volume<input type="range" min="0" max="1" step="0.05" data-set="sfx"></label>
+      <label>Mouse sensitivity<input type="range" min="0.2" max="3" step="0.05" data-set="mouseSens"></label>
+      <label>Graphics quality<select data-set="quality"><option value="0">Performance</option><option value="1">Balanced</option><option value="2">Quality</option></select></label>
+      <label class="check"><input type="checkbox" data-set="invertY">Invert look</label>
+    </div>
+    <p class="muted small">Graphics quality changes terrain detail, shadows and view distance. It applies at the next match; resolution also adapts automatically to hold frame rate.</p>
+    <div class="row-end"><button data-back>Back</button></div></div>
+</section>
+
+<section id="controller" class="screen panel-screen" hidden>
+  <div class="panel wide"><h2>Controller</h2>
+    <div class="ctl-top">
+      <div class="ctl-status" id="ctlStatus">No controller connected</div>
+      <div class="viz" id="viz"><div class="stick" id="vizL"><i></i></div><div class="stick" id="vizR"><i></i></div><div class="vbtns" id="vizB"></div></div>
+    </div>
+    <div class="grid2">
+      <label>Look sensitivity (horizontal)<input type="range" min="0.2" max="3" step="0.05" data-set="padSensX"></label>
+      <label>Look sensitivity (vertical)<input type="range" min="0.2" max="3" step="0.05" data-set="padSensY"></label>
+      <label>Stick dead zone<input type="range" min="0.02" max="0.4" step="0.01" data-set="deadzone"></label>
+      <label>Right stick click<select data-set="rightStickClick"><option value="crouch">Crouch / slide</option><option value="sprint">Sprint</option><option value="edit">Edit</option></select></label>
+      <label class="check"><input type="checkbox" data-set="vibration">Vibration</label>
+      <label class="check"><input type="checkbox" data-set="aimAssist">Aim slowdown near targets</label>
+    </div>
+    <h3>Button mapping</h3>
+    <div class="remap" id="remap"></div>
+    <div class="row-end"><button id="rumbleTest">Test vibration</button><button id="remapReset">Reset to defaults</button><button data-back>Back</button></div></div>
+</section>
+
+<!-- LOADING / MATCHMAKING -->
+<section id="loading" class="screen" hidden>
+  <div class="load-art"><div class="logo small">BATTLE<span>ISLAND</span></div>
+    <div class="load-steps" id="loadSteps"></div>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p class="tip" id="loadTip"></p></div>
+</section>
+
+<!-- HUD -->
+<section id="hud" hidden>
+  <div class="tl"><canvas id="mini" width="200" height="200"></canvas><div class="loc" id="loc"></div><div class="stormt" id="stormT"></div></div>
+  <div class="tr"><div class="pill"><b id="alive">25</b> left</div><div class="pill"><b id="kills">0</b> elims</div><div class="feed" id="feed"></div></div>
+  <div class="cross" id="cross"><i></i><i></i><i></i><i></i></div>
+  <div class="hitm" id="hitm"></div>
+  <div class="hurt" id="hurt"></div>
+  <div class="scope" id="scope"></div>
+  <div class="prompt" id="prompt"></div>
+  <div class="toast" id="toast"></div>
+  <div class="drophint" id="dropHint"></div>
+  <div class="bl"><div class="bars"><div class="b sh"><i id="shBar"></i><span id="shTxt">0</span></div><div class="b hp"><i id="hpBar"></i><span id="hpTxt">100</span></div></div>
+    <div class="healing" id="healing"></div></div>
+  <div class="br">
+    <div class="mats" id="mats"></div>
+    <div class="ammo" id="ammo"></div>
+    <div class="slots" id="slots"></div>
+    <div class="buildbar" id="buildbar"></div>
+  </div>
+  <div class="storm-ov" id="stormOv"></div>
+</section>
+
+<!-- PAUSE -->
+<section id="pause" class="screen panel-screen" hidden>
+  <div class="panel narrow"><h2>Paused</h2><p class="muted small">The match keeps running in a real battle royale; here it is frozen because you are playing solo against bots.</p>
+    <nav class="stack"><button id="resume">Resume</button><button data-go="settings">Settings</button><button data-go="controller">Controller</button><button id="quit">Leave match</button></nav></div>
+</section>
+
+<!-- END -->
+<section id="end" class="screen" hidden>
+  <div class="endcard"><div class="place" id="endPlace"></div><h1 id="endTitle"></h1>
+    <div class="stats" id="endStats"></div>
+    <nav class="row"><button id="again" class="primary">Play again</button><button id="toMenu">Main menu</button></nav></div>
+</section>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
